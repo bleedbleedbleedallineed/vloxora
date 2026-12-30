@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vloxora — A Blocky Universe</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-era="2017" class="layout-modern">
+
+<header id="siteHeader">
+  <div class="header-inner">
+    <a href="#" class="logo" id="logoLink">VL<span class="logo-o">O</span>XORA</a>
+    <div class="header-search" id="headerSearch">
+      <input type="text" id="searchInput" placeholder="Search users and games...">
+      <button id="searchBtn">🔍</button>
+    </div>
+    <div class="header-right">
+      <label class="era-picker" title="Browser era — changes only the website design, never your data">
+        <span>Era:</span>
+        <select id="eraSelect"></select>
+      </label>
+      <div id="headerUser" class="header-user" style="display:none">
+        <span class="vloxbux-chip" id="vloxbuxChip" title="Your Vloxbux balance">💎 <span id="vloxbuxAmt">0</span></span>
+        <button class="icon-btn" id="bellBtn" title="Notifications">🔔<span class="badge-dot" id="bellDot" style="display:none"></span></button>
+        <div class="user-menu-wrap">
+          <button class="user-menu-btn" id="userMenuBtn"><span id="userMenuAvatar"></span><span id="userMenuName"></span> ▾</button>
+          <div class="user-menu" id="userMenu" style="display:none">
+            <a href="#" data-nav="profile">👤 Profile</a>
+            <a href="#" data-nav="inventory">🎒 Inventory</a>
+            <a href="#" data-nav="avatar">🧍 Avatar Editor</a>
+            <a href="#" data-nav="settings">⚙️ Settings</a>
+            <a href="#" data-nav="admin" id="adminMenuLink" style="display:none">🛡️ Admin Panel</a>
+            <a href="#" id="logoutLink">🚪 Log Out</a>
+          </div>
+        </div>
+      </div>
+      <div id="headerGuest" class="header-guest">
+        <button class="btn btn-secondary" id="loginBtn">Log In</button>
+        <button class="btn btn-primary" id="signupBtn">Sign Up</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav id="topnav" class="topnav">
+  <div class="nav-inner" id="topnavLinks"></div>
+</nav>
+
+<div id="layout" class="layout">
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-box">
+      <h4>Navigate</h4>
+      <div id="sidebarLinks"></div>
+    </div>
+    <div class="sidebar-box" id="sidebarUserBox" style="display:none">
+      <h4>Account</h4>
+      <div id="sidebarUserInfo"></div>
+    </div>
+  </aside>
+  <main id="app"></main>
+</div>
+
+<footer id="siteFooter">
+  <div class="footer-inner">
+    <span class="logo small">VL<span class="logo-o">O</span>XORA</span>
+    <span>A blocky universe, revived. One platform, every era — your data is shared across all designs.</span>
+    <span id="footerEra"></span>
+  </div>
+</footer>
+
+<!-- Game client: always the modern 2023 system, regardless of browser era -->
+<div id="gameClient" style="display:none">
+  <div class="gc-topbar">
+    <div class="gc-title"><span id="gcGameTitle">Game</span> <span class="gc-badge">2023 Game System</span></div>
+    <div class="gc-server" id="gcServerInfo"></div>
+    <button class="btn btn-danger" id="gcLeaveBtn">Leave Game</button>
+  </div>
+  <div class="gc-body">
+    <div class="gc-stage">
+      <canvas id="gcCanvas" width="880" height="500"></canvas>
+      <div class="gc-hud" id="gcHud"></div>
+      <div class="gc-overlay" id="gcOverlay"></div>
+    </div>
+    <div class="gc-side">
+      <div class="gc-panel">
+        <h4>Players</h4>
+        <div id="gcPlayers"></div>
+      </div>
+      <div class="gc-panel gc-chat-panel">
+        <h4>Chat</h4>
+        <div id="gcChat" class="gc-chat"></div>
+        <div class="gc-chat-input">
+          <input type="text" id="gcChatInput" placeholder="Type a message..." maxlength="120">
+          <button id="gcChatSend">Send</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
